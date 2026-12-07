@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-import '../models/todo.dart';
+import '../../models/todo.dart';
 import 'firestore_todo_store.dart';
 
 /// 현재 계정의 Firestore 경로와 SDK의 영구 오프라인 캐시를 사용한다.

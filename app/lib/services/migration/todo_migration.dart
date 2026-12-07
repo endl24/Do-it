@@ -1,8 +1,8 @@
 import 'dart:convert';
 
-import '../models/todo.dart';
-import 'firestore_todo_repository.dart';
-import 'todo_repository.dart';
+import '../../models/todo.dart';
+import '../todo/firestore_todo_repository.dart';
+import '../todo/todo_repository.dart';
 
 /// 이관 대상의 스냅샷·소유 계정·서버 저장 완료 여부를 보관한다.
 class TodoMigrationRecord {

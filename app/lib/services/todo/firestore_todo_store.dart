@@ -1,4 +1,4 @@
-import '../models/todo.dart';
+import '../../models/todo.dart';
 
 /// Firestore 문서의 내용과 아직 서버에 반영되지 않은 쓰기 상태를 보관한다.
 class RemoteTodoDocument {

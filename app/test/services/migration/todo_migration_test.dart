@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:do_it/services/firestore_todo_repository.dart';
-import 'package:do_it/services/todo_migration.dart';
-import 'package:do_it/services/todo_repository.dart';
+import 'package:do_it/services/todo/firestore_todo_repository.dart';
+import 'package:do_it/services/migration/todo_migration.dart';
+import 'package:do_it/services/todo/todo_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'fake_firestore_todo_store.dart';
+import '../todo/fake_firestore_todo_store.dart';
 
 void main() {
   late InMemoryTodoRepository local;

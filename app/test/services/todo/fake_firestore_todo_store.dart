@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:do_it/models/todo.dart';
-import 'package:do_it/services/firestore_todo_store.dart';
-import 'package:do_it/services/todo_migration.dart';
+import 'package:do_it/services/todo/firestore_todo_store.dart';
+import 'package:do_it/services/migration/todo_migration.dart';
 
 // SDK 없이 문서·오프라인 대기·이관 실패를 재현하는 저장소 대역이다.
 class FakeFirestoreTodoStore implements FirestoreTodoStore {

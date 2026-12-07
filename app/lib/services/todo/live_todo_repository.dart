@@ -1,4 +1,4 @@
-import '../models/todo.dart';
+import '../../models/todo.dart';
 
 /// 실시간 목록과 서버 새로고침을 지원하는 저장소의 추가 기능이다.
 abstract interface class LiveTodoRepository {

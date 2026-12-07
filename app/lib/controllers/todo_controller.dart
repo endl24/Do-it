@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
-import '../../models/todo.dart';
-import '../../services/live_todo_repository.dart';
-import '../../services/todo_repository.dart';
+import '../models/todo.dart';
+import '../services/todo/live_todo_repository.dart';
+import '../services/todo/todo_repository.dart';
 
 /// 할 일 목록에 적용할 완료 상태 필터를 나타낸다.
 enum TodoFilter { all, incomplete, completed }

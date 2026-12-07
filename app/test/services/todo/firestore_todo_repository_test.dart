@@ -1,6 +1,6 @@
 import 'package:do_it/models/todo.dart';
-import 'package:do_it/services/firestore_todo_repository.dart';
-import 'package:do_it/services/firestore_todo_store.dart';
+import 'package:do_it/services/todo/firestore_todo_repository.dart';
+import 'package:do_it/services/todo/firestore_todo_store.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fake_firestore_todo_store.dart';

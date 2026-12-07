@@ -2,16 +2,16 @@ import 'dart:async';
 
 import 'package:do_it/core/theme/app_theme.dart';
 import 'package:do_it/models/todo.dart';
-import 'package:do_it/screens/home/todo_controller.dart';
+import 'package:do_it/controllers/todo_controller.dart';
 import 'package:do_it/screens/todo_list/todo_list_screen.dart';
-import 'package:do_it/services/firestore_todo_repository.dart';
-import 'package:do_it/services/firestore_todo_store.dart';
-import 'package:do_it/services/permission_service.dart';
+import 'package:do_it/services/todo/firestore_todo_repository.dart';
+import 'package:do_it/services/todo/firestore_todo_store.dart';
+import 'package:do_it/services/permission/permission_service.dart';
 import 'package:do_it/widgets/skeleton_list.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../services/fake_firestore_todo_store.dart';
+import '../services/todo/fake_firestore_todo_store.dart';
 import 'fake_photo_import.dart';
 
 void main() {

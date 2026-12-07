@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:sqflite/sqflite.dart';
 
-import '../models/todo.dart';
+import '../../models/todo.dart';
 import 'todo_migration.dart';
 
 /// 기존 todos 표를 수정하지 않고 별도 SQLite 파일에 이관 상태를 기록한다.

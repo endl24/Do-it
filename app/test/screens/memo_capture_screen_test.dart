@@ -7,8 +7,8 @@ import 'package:do_it/screens/photo_import/memo_capture_screen.dart';
 import 'package:do_it/screens/photo_import/permission_guide_screen.dart';
 import 'package:do_it/screens/photo_import/recognition_failure_screen.dart';
 import 'package:do_it/screens/photo_import/todo_candidate.dart';
-import 'package:do_it/services/memo_scanner.dart';
-import 'package:do_it/services/permission_service.dart';
+import 'package:do_it/services/photo/memo_scanner.dart';
+import 'package:do_it/services/permission/permission_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

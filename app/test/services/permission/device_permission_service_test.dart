@@ -1,5 +1,5 @@
-import 'package:do_it/services/device_permission_service.dart';
-import 'package:do_it/services/permission_service.dart';
+import 'package:do_it/services/permission/device_permission_service.dart';
+import 'package:do_it/services/permission/permission_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:permission_handler/permission_handler.dart';
 

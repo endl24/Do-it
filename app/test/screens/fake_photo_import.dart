@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:do_it/services/memo_scanner.dart';
-import 'package:do_it/services/permission_service.dart';
+import 'package:do_it/services/photo/memo_scanner.dart';
+import 'package:do_it/services/permission/permission_service.dart';
 import 'package:flutter/material.dart';
 
 /// 기기 카메라·인식 대신 정해 둔 줄을 돌려주는 [MemoScanner].

@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:do_it/models/todo.dart';
-import 'package:do_it/screens/home/todo_controller.dart';
-import 'package:do_it/services/sqlite_todo_repository.dart';
+import 'package:do_it/controllers/todo_controller.dart';
+import 'package:do_it/services/todo/sqlite_todo_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 

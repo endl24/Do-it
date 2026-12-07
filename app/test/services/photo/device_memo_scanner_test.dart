@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:do_it/services/device_memo_scanner.dart';
-import 'package:do_it/services/text_recognizer.dart';
+import 'package:do_it/services/photo/device_memo_scanner.dart';
+import 'package:do_it/services/photo/text_recognizer.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image_picker/image_picker.dart';
 
