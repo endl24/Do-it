@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../models/todo.dart';
-import '../services/todo/live_todo_repository.dart';
+import '../services/todo/realtime_todo_repository.dart';
 import '../services/todo/todo_repository.dart';
 
 /// 할 일 목록에 적용할 완료 상태 필터를 나타낸다.
@@ -23,7 +23,7 @@ class TodoController extends ChangeNotifier {
   int? syncPendingCount;
 
   /// 실시간 원격 저장소를 사용하고 있는지 알려준다.
-  bool get isRemote => _repository is LiveTodoRepository;
+  bool get isRemote => _repository is RealtimeTodoRepository;
 
   bool isLoading = true;
 
@@ -69,8 +69,8 @@ class TodoController extends ChangeNotifier {
     notifyListeners();
     try {
       final repository = _repository;
-      final todos = fromServer && repository is LiveTodoRepository
-          ? await (repository as LiveTodoRepository).refreshFromServer()
+      final todos = fromServer && repository is RealtimeTodoRepository
+          ? await (repository as RealtimeTodoRepository).refreshFromServer()
           : await repository.getAll();
       if (_isDisposed) return;
       if (version == _snapshotVersion) _replace(todos);
@@ -92,8 +92,8 @@ class TodoController extends ChangeNotifier {
   /// 다른 기기의 변경과 동기화 메타데이터를 실시간 목록에 반영한다.
   void _watch() {
     final repository = _repository;
-    if (repository is! LiveTodoRepository || _subscription != null) return;
-    _subscription = (repository as LiveTodoRepository).watchTodos().listen(
+    if (repository is! RealtimeTodoRepository || _subscription != null) return;
+    _subscription = (repository as RealtimeTodoRepository).watchTodos().listen(
       (snapshot) {
         if (_isDisposed) return;
         _snapshotVersion++;

@@ -8,8 +8,8 @@ import '../../services/account/account_service.dart';
 import '../../services/account/firebase_account_service.dart';
 import '../../services/internet_status.dart';
 import '../../services/migration/sqlite_migration_journal.dart';
-import '../../services/migration/todo_migration.dart';
-import '../../services/todo/firebase_todo_store.dart';
+import '../../services/migration/todo_repository_session.dart';
+import '../../services/todo/firestore_remote_todo_store.dart';
 import '../../services/todo/firestore_todo_repository.dart';
 import '../../services/todo/sqlite_todo_repository.dart';
 import '../../services/todo/todo_repository.dart';
@@ -68,7 +68,7 @@ class _AccountTodoScreenState extends State<AccountTodoScreen>
           journal: SqliteMigrationJournal(),
           remoteFor: (uid) => remotes.putIfAbsent(
             uid,
-            () => FirestoreTodoRepository(FirebaseTodoStore(uid: uid)),
+            () => FirestoreTodoRepository(FirestoreRemoteTodoStore(uid: uid)),
           ),
           currentUid: () => service.currentAccount?.uid,
         );

@@ -6,13 +6,13 @@ import 'package:flutter/services.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
+import '../../models/todo_candidate.dart';
 import '../../services/permission/permission_service.dart';
 import '../../services/photo/memo_scanner.dart';
 import '../../widgets/confirm_dialog.dart';
 import 'candidate_review_screen.dart';
 import 'permission_guide_screen.dart';
 import 'recognition_failure_screen.dart';
-import 'todo_candidate.dart';
 
 /// 06 메모 촬영 · 인식 중 (A14 A15 A19 · B2 B6 B11 · C3 C8)
 ///

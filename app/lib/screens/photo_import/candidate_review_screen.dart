@@ -6,11 +6,11 @@ import 'package:flutter/services.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
+import '../../models/todo_candidate.dart';
 import '../../widgets/bottom_action_bar.dart';
 import '../../widgets/confirm_dialog.dart';
 import '../../widgets/empty_placeholder.dart';
 import '../../widgets/notice_box.dart';
-import 'todo_candidate.dart';
 
 /// 07 할 일 후보 검토 (A15 A16 A19 · C4 C6)
 ///

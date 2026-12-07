@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/retry_backoff.dart';
+import '../../models/team_view_data.dart';
 import '../../widgets/confirm_dialog.dart';
 import '../../widgets/danger_button.dart';
 import '../../widgets/empty_placeholder.dart';
@@ -15,7 +16,6 @@ import '../../widgets/skeleton_list.dart';
 import '../../widgets/status_message.dart';
 import '../../widgets/todo_card.dart';
 import '../team_setup/team_setup_screen.dart';
-import 'team_view_data.dart';
 import 'widgets/team_summary_card.dart';
 
 /// 12 팀 화면. 참여한 팀의 요약·초대 코드와 공유 할 일 목록을 보여 주고, 팀 만들기·참여·탈퇴로 이어 준다.

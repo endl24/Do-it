@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:do_it/services/migration/sqlite_migration_journal.dart';
-import 'package:do_it/services/migration/todo_migration.dart';
+import 'package:do_it/services/migration/todo_migration_journal.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 

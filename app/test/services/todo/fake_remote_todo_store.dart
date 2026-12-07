@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:do_it/models/todo.dart';
-import 'package:do_it/services/migration/todo_migration.dart';
+import 'package:do_it/services/migration/todo_migration_journal.dart';
 import 'package:do_it/services/todo/remote_todo_store.dart';
 
 // SDK 없이 문서·오프라인 대기·이관 실패를 재현하는 저장소 대역이다.

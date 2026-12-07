@@ -6,9 +6,9 @@ import '../../models/todo.dart';
 import 'remote_todo_store.dart';
 
 /// 현재 계정의 Firestore 경로와 SDK의 영구 오프라인 캐시를 사용한다.
-class FirebaseTodoStore implements RemoteTodoStore {
+class FirestoreRemoteTodoStore implements RemoteTodoStore {
   /// 계정 [uid]의 할 일 저장소를 만든다. [firestore]가 없으면 앱 기본 Firestore를 쓴다.
-  FirebaseTodoStore({required this.uid, FirebaseFirestore? firestore})
+  FirestoreRemoteTodoStore({required this.uid, FirebaseFirestore? firestore})
     : _firestore = firestore ?? FirebaseFirestore.instance;
 
   final String uid;

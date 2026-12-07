@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:do_it/core/theme/app_theme.dart';
 import 'package:do_it/screens/todo_list/account_todo_screen.dart';
 import 'package:do_it/services/account/account_service.dart';
-import 'package:do_it/services/migration/todo_migration.dart';
+import 'package:do_it/services/migration/todo_repository_session.dart';
 import 'package:do_it/services/todo/firestore_todo_repository.dart';
 import 'package:do_it/services/todo/remote_todo_store.dart';
 import 'package:do_it/services/todo/todo_repository.dart';

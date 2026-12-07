@@ -4,12 +4,12 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
+import '../../models/notification_settings.dart';
 import '../../widgets/check_tile.dart';
 import '../../widgets/grouped_card.dart';
 import '../../widgets/notice_box.dart';
 import '../../widgets/quadrant_tag.dart';
 import '../../widgets/section_header.dart';
-import 'notification_settings.dart';
 
 /// 11 알림 설정 (A27 A28 A29 A31 A33 · B16 B17 B18 · C11 C12)
 ///

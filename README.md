@@ -357,7 +357,7 @@ MP별 평가 기준을 `###` 소제목으로 적었습니다. 소제목은 ANT �
 
 ### 키 분리
 - 조작: ZIP 최상위의 `.env.example`을 열고, `app/lib`에서 키 문자열(`AIza`)을 찾는다
-- 기대 결과: `.env.example`에는 키 이름만 있고 값은 비어 있다. 코드는 실행할 때 넘긴 값을 `String.fromEnvironment`로 읽고(`app/lib/services/firebase_bootstrap.dart`), 키 문자열은 없다. `.env`, `google-services.json`, `GoogleService-Info.plist`는 ZIP에 없다
+- 기대 결과: `.env.example`에는 키 이름만 있고 값은 비어 있다. 코드는 실행할 때 넘긴 값을 `String.fromEnvironment`로 읽고(`app/lib/services/firebase_initializer.dart`), 키 문자열은 없다. `.env`, `google-services.json`, `GoogleService-Info.plist`는 ZIP에 없다
 
 ### 프롬프트 기록
 - 조작: ZIP 최상위의 `prompts_log.md`에서 'MP3 준비', 'MP3 — 서버 동기화' 절을 읽는다
@@ -492,7 +492,7 @@ app/lib/
 │   ├── constants/      # 상수 (색상 코드, 문자열, 키 값 등)
 │   ├── theme/          # 앱 테마
 │   └── utils/          # 공용 함수 (날짜 포맷 등)
-├── models/             # 데이터 클래스 (예: todo.dart)
+├── models/             # 데이터 클래스 (todo.dart, 알림 설정, 사진 후보, 팀 화면 데이터)
 ├── controllers/        # 화면 상태 관리 (todo_controller.dart)
 ├── services/           # 외부 연동. 기능별 폴더에 인터페이스와 구현체를 함께 둠
 │   ├── todo/           # 할 일 저장소 (SQLite, Firestore)

@@ -2,11 +2,11 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:do_it/core/theme/app_theme.dart';
+import 'package:do_it/models/todo_candidate.dart';
 import 'package:do_it/screens/photo_import/candidate_review_screen.dart';
 import 'package:do_it/screens/photo_import/memo_capture_screen.dart';
 import 'package:do_it/screens/photo_import/permission_guide_screen.dart';
 import 'package:do_it/screens/photo_import/recognition_failure_screen.dart';
-import 'package:do_it/screens/photo_import/todo_candidate.dart';
 import 'package:do_it/services/permission/permission_service.dart';
 import 'package:do_it/services/photo/memo_scanner.dart';
 import 'package:flutter/material.dart';

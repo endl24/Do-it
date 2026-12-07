@@ -1,7 +1,7 @@
 import '../../models/todo.dart';
 
 /// 실시간 목록과 서버 새로고침을 지원하는 저장소의 추가 기능이다.
-abstract interface class LiveTodoRepository {
+abstract interface class RealtimeTodoRepository {
   /// 할 일 목록과 동기화 대기 수가 바뀔 때마다 새 스냅샷을 보낸다.
   Stream<TodoSyncSnapshot> watchTodos();
 

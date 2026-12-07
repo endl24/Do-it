@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:do_it/services/migration/todo_migration.dart';
+import 'package:do_it/services/migration/todo_repository_session.dart';
 import 'package:do_it/services/todo/firestore_todo_repository.dart';
 import 'package:do_it/services/todo/todo_repository.dart';
 import 'package:flutter_test/flutter_test.dart';

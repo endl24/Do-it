@@ -1,8 +1,8 @@
 import 'package:do_it/core/theme/app_colors.dart';
 import 'package:do_it/core/theme/app_spacing.dart';
 import 'package:do_it/core/theme/app_theme.dart';
+import 'package:do_it/models/team_view_data.dart';
 import 'package:do_it/screens/team/team_screen.dart';
-import 'package:do_it/screens/team/team_view_data.dart';
 import 'package:do_it/screens/team_setup/team_setup_screen.dart';
 import 'package:flutter/material.dart';
 
