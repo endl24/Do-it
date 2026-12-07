@@ -5,7 +5,7 @@ import 'package:do_it/services/migration/todo_migration.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
-import '../todo/fake_firestore_todo_store.dart';
+import '../todo/fake_remote_todo_store.dart';
 
 void main() {
   setUpAll(() {

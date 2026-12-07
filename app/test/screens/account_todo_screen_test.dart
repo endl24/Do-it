@@ -3,14 +3,14 @@ import 'dart:async';
 import 'package:do_it/core/theme/app_theme.dart';
 import 'package:do_it/screens/todo_list/account_todo_screen.dart';
 import 'package:do_it/services/account/account_service.dart';
-import 'package:do_it/services/todo/firestore_todo_repository.dart';
-import 'package:do_it/services/todo/firestore_todo_store.dart';
 import 'package:do_it/services/migration/todo_migration.dart';
+import 'package:do_it/services/todo/firestore_todo_repository.dart';
+import 'package:do_it/services/todo/remote_todo_store.dart';
 import 'package:do_it/services/todo/todo_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../services/todo/fake_firestore_todo_store.dart';
+import '../services/todo/fake_remote_todo_store.dart';
 
 // 인증 계정을 전환해 이전 계정의 화면이 남는지 검사한다.
 class SwitchingAccountService implements AccountService {
@@ -41,7 +41,7 @@ class SwitchingAccountService implements AccountService {
 void main() {
   late SwitchingAccountService account;
   late InMemoryTodoRepository local;
-  late Map<String, FakeFirestoreTodoStore> stores;
+  late Map<String, FakeRemoteTodoStore> stores;
   late MemoryMigrationJournal journal;
   late StreamController<bool> onlineChanges;
 
@@ -69,7 +69,7 @@ void main() {
       journal: journal,
       currentUid: () => account.currentAccount?.uid,
       remoteFor: (uid) => FirestoreTodoRepository(
-        stores.putIfAbsent(uid, FakeFirestoreTodoStore.new),
+        stores.putIfAbsent(uid, FakeRemoteTodoStore.new),
       ),
     );
     await tester.pumpWidget(
@@ -131,7 +131,7 @@ void main() {
 
   testWidgets('이관 실패 시 원본을 남기고 재시도 버튼으로 복구한다', (tester) async {
     await pump(tester);
-    stores['account-a'] = FakeFirestoreTodoStore()..isOnline = false;
+    stores['account-a'] = FakeRemoteTodoStore()..isOnline = false;
     await account.signIn('account-a', 'unused');
     await tester.pumpAndSettle();
     expect(find.text('할 일 저장소를 준비하지 못했습니다'), findsOneWidget);

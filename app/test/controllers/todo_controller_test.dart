@@ -1,5 +1,5 @@
-import 'package:do_it/models/todo.dart';
 import 'package:do_it/controllers/todo_controller.dart';
+import 'package:do_it/models/todo.dart';
 import 'package:do_it/services/todo/todo_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 

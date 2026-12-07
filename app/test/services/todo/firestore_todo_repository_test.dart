@@ -1,15 +1,15 @@
 import 'package:do_it/models/todo.dart';
 import 'package:do_it/services/todo/firestore_todo_repository.dart';
-import 'package:do_it/services/todo/firestore_todo_store.dart';
+import 'package:do_it/services/todo/remote_todo_store.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'fake_firestore_todo_store.dart';
+import 'fake_remote_todo_store.dart';
 
 void main() {
-  late FakeFirestoreTodoStore store;
+  late FakeRemoteTodoStore store;
   late FirestoreTodoRepository repository;
   setUp(() {
-    store = FakeFirestoreTodoStore();
+    store = FakeRemoteTodoStore();
     repository = FirestoreTodoRepository(
       store,
       clock: () => DateTime.utc(2026, 11, 20),

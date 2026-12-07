@@ -15,7 +15,7 @@ class RemoteTodoDocument {
 }
 
 /// Firebase SDK와 저장소 로직을 분리해 오프라인 쓰기·이관을 독립적으로 검증한다.
-abstract interface class FirestoreTodoStore {
+abstract interface class RemoteTodoStore {
   /// 서버가 늦거나 연결이 없으면 캐시에서라도 계정의 할 일 문서를 모두 읽어 온다.
   Future<List<RemoteTodoDocument>> readAll();
 

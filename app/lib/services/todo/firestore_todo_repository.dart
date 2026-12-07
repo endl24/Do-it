@@ -1,6 +1,6 @@
 import '../../models/todo.dart';
-import 'firestore_todo_store.dart';
 import 'live_todo_repository.dart';
+import 'remote_todo_store.dart';
 import 'todo_repository.dart';
 
 /// 계정별 서버 할 일을 조회·저장하고 삭제 기록으로 오래된 수정의 복원을 막는다.
@@ -9,7 +9,7 @@ class FirestoreTodoRepository implements TodoRepository, LiveTodoRepository {
   FirestoreTodoRepository(this.store, {DateTime Function()? clock})
     : _clock = clock ?? DateTime.now;
 
-  final FirestoreTodoStore store;
+  final RemoteTodoStore store;
   final DateTime Function() _clock;
   final Map<String, String> _undoTokens = {};
 
