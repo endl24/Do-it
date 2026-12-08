@@ -1,5 +1,5 @@
 import 'package:do_it/core/theme/app_theme.dart';
-import 'package:do_it/screens/notification_settings/notification_settings.dart';
+import 'package:do_it/models/notification_settings.dart';
 import 'package:do_it/screens/notification_settings/notification_settings_screen.dart';
 import 'package:do_it/widgets/quadrant_tag.dart';
 import 'package:flutter/cupertino.dart';

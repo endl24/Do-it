@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:do_it/services/account_service.dart';
+import 'package:do_it/services/account/account_service.dart';
 
 // 실제 네트워크 없이 성공·실패·요청 지연과 계정 변경을 재현한다.
 class FakeAccountService implements AccountService {

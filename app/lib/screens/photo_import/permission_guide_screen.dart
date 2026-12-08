@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
-import '../../services/permission_service.dart';
+import '../../services/permission/permission_service.dart';
 import '../../widgets/bottom_action_bar.dart';
 import '../../widgets/notice_box.dart';
 

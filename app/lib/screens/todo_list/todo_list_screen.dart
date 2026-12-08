@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 
+import '../../controllers/todo_controller.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/retry_backoff.dart';
 import '../../models/todo.dart';
-import '../../services/device_memo_scanner.dart';
-import '../../services/device_permission_service.dart';
-import '../../services/memo_scanner.dart';
-import '../../services/permission_service.dart';
-import '../../services/sqlite_todo_repository.dart';
-import '../../services/todo_repository.dart';
+import '../../services/permission/device_permission_service.dart';
+import '../../services/permission/permission_service.dart';
+import '../../services/photo/device_memo_scanner.dart';
+import '../../services/photo/memo_scanner.dart';
+import '../../services/todo/sqlite_todo_repository.dart';
+import '../../services/todo/todo_repository.dart';
 import '../../widgets/confirm_dialog.dart';
 import '../../widgets/empty_placeholder.dart';
 import '../../widgets/error_retry_card.dart';
@@ -17,12 +18,11 @@ import '../../widgets/page_header.dart';
 import '../../widgets/skeleton_list.dart';
 import '../../widgets/sync_status_badge.dart';
 import '../../widgets/todo_card.dart';
-import '../home/todo_controller.dart';
-import '../home/widgets/empty_todo_view.dart';
 import '../photo_import/memo_capture_screen.dart';
 import '../todo_detail/todo_detail_screen.dart';
 import '../todo_quadrant/todo_quadrant_view.dart';
 import 'todo_form_sheet.dart';
+import 'widgets/empty_todo_view.dart';
 import 'widgets/todo_view_switcher.dart';
 
 /// 저장된 할 일을 목록 또는 사분면으로 보여주고 변경 동작을 연결하는 화면이다.

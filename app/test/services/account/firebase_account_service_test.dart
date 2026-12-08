@@ -1,4 +1,4 @@
-import 'package:do_it/services/firebase_account_service.dart';
+import 'package:do_it/services/account/firebase_account_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

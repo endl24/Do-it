@@ -1,8 +1,8 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
-import '../../services/account_service.dart';
-import '../../services/firebase_account_service.dart';
+import '../../services/account/account_service.dart';
+import '../../services/account/firebase_account_service.dart';
 import '../email_auth/email_auth_screen.dart';
 import 'settings_screen.dart';
 

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_spacing.dart';
-import '../../services/account_service.dart';
+import '../../services/account/account_service.dart';
 import 'widgets/email_auth_form.dart';
 
 /// 이메일·비밀번호 로그인과 회원가입을 처리하고 성공 결과를 이전 화면에 전달한다.

@@ -1,10 +1,10 @@
 import 'package:do_it/core/theme/app_theme.dart';
 import 'package:do_it/screens/settings/account_settings_screen.dart';
-import 'package:do_it/services/account_service.dart';
+import 'package:do_it/services/account/account_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../services/fake_account_service.dart';
+import '../services/account/fake_account_service.dart';
 
 // 실제 설정 화면과 인증 경로를 가짜 서비스에 연결한다.
 Future<void> _pump(WidgetTester tester, FakeAccountService service) async {

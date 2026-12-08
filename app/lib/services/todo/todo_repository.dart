@@ -1,4 +1,4 @@
-import '../models/todo.dart';
+import '../../models/todo.dart';
 
 /// 저장 방식과 관계없이 할 일을 조회하고 변경하는 계약을 정의한다.
 abstract interface class TodoRepository {

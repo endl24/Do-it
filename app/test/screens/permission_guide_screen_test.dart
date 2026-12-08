@@ -1,6 +1,6 @@
 import 'package:do_it/core/theme/app_theme.dart';
 import 'package:do_it/screens/photo_import/permission_guide_screen.dart';
-import 'package:do_it/services/permission_service.dart';
+import 'package:do_it/services/permission/permission_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

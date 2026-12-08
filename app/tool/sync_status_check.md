@@ -1,7 +1,7 @@
 # #78 목록 새로고침·동기화 상태 확인
 
 ## 구현 범위
-- `FirebaseTodoStore.watchAll()`은 `includeMetadataChanges: true`로 문서 내용과 `hasPendingWrites` 변경을 전달한다.
+- `FirestoreRemoteTodoStore.watchAll()`은 `includeMetadataChanges: true`로 문서 내용과 `hasPendingWrites` 변경을 전달한다.
 - `FirestoreTodoRepository`는 표시할 목록과 대기 문서 수를 따로 전달한다. 삭제 문서는 숨기지만 삭제 전송 대기는 센다.
 - `TodoController`는 구독 결과로 목록·완료 여부·배지를 갱신한다. 계정 전환이나 화면 종료 시 구독을 해제한다.
 - 당겨서 새로고침하면 `Source.server`를 요청한다. 서버 조회 실패는 안내하고 기존 목록을 보존한다.

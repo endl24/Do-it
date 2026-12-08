@@ -1,15 +1,16 @@
-import '../models/todo.dart';
-import 'firestore_todo_store.dart';
-import 'live_todo_repository.dart';
+import '../../models/todo.dart';
+import 'realtime_todo_repository.dart';
+import 'remote_todo_store.dart';
 import 'todo_repository.dart';
 
 /// 계정별 서버 할 일을 조회·저장하고 삭제 기록으로 오래된 수정의 복원을 막는다.
-class FirestoreTodoRepository implements TodoRepository, LiveTodoRepository {
+class FirestoreTodoRepository
+    implements TodoRepository, RealtimeTodoRepository {
   /// Firestore 문서를 다루는 [store]로 저장소를 만든다. [clock]은 삭제·복구 시각을 정할 때 쓰며, 테스트에서 바꿔 넣는다.
   FirestoreTodoRepository(this.store, {DateTime Function()? clock})
     : _clock = clock ?? DateTime.now;
 
-  final FirestoreTodoStore store;
+  final RemoteTodoStore store;
   final DateTime Function() _clock;
   final Map<String, String> _undoTokens = {};
 

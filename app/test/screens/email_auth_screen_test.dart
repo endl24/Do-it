@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:do_it/core/theme/app_theme.dart';
 import 'package:do_it/screens/email_auth/email_auth_screen.dart';
-import 'package:do_it/services/account_service.dart';
+import 'package:do_it/services/account/account_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../services/fake_account_service.dart';
+import '../services/account/fake_account_service.dart';
 
 // 실제 경로를 열어 성공 시 복귀와 취소 결과를 함께 검증한다.
 Future<void> _open(

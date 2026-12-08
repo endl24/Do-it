@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../team/team_view_data.dart';
+import '../../models/team_view_data.dart';
 import 'widgets/team_setup_form.dart';
 
 /// 팀 만들기·참여가 실패한 이유. [invalidCode]는 초대 코드에 맞는 팀이 없음, [unavailable]은 팀 기능을 쓸 수 없음이다.

@@ -1,8 +1,8 @@
 import 'package:do_it/core/theme/app_theme.dart';
 import 'package:do_it/models/todo.dart';
-import 'package:do_it/screens/home/widgets/empty_todo_view.dart';
 import 'package:do_it/screens/todo_list/todo_list_screen.dart';
-import 'package:do_it/services/todo_repository.dart';
+import 'package:do_it/screens/todo_list/widgets/empty_todo_view.dart';
+import 'package:do_it/services/todo/todo_repository.dart';
 import 'package:do_it/widgets/error_retry_card.dart';
 import 'package:do_it/widgets/offline_banner.dart';
 import 'package:do_it/widgets/quadrant_tag.dart';

@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../models/team_view_data.dart';
 import '../../../widgets/empty_placeholder.dart';
 import '../../../widgets/initial_avatar.dart';
-import '../team_view_data.dart';
 
 /// 12 팀 화면 위쪽의 팀 요약 카드. 팀 이름, 구성원·공유 할 일 수, 구성원 아바타와 초대 코드를 보여 준다.
 class TeamSummaryCard extends StatelessWidget {

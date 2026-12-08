@@ -1,23 +1,23 @@
 import 'dart:async';
 
-import 'package:do_it/services/firestore_todo_repository.dart';
-import 'package:do_it/services/todo_migration.dart';
-import 'package:do_it/services/todo_repository.dart';
+import 'package:do_it/services/migration/todo_repository_session.dart';
+import 'package:do_it/services/todo/firestore_todo_repository.dart';
+import 'package:do_it/services/todo/todo_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'fake_firestore_todo_store.dart';
+import '../todo/fake_remote_todo_store.dart';
 
 void main() {
   late InMemoryTodoRepository local;
   late MemoryMigrationJournal journal;
-  late Map<String, FakeFirestoreTodoStore> stores;
+  late Map<String, FakeRemoteTodoStore> stores;
   String? uid;
   TodoRepositorySession session() => TodoRepositorySession(
     local: local,
     journal: journal,
     currentUid: () => uid,
     remoteFor: (id) => FirestoreTodoRepository(
-      stores.putIfAbsent(id, FakeFirestoreTodoStore.new),
+      stores.putIfAbsent(id, FakeRemoteTodoStore.new),
     ),
   );
   setUp(() {
@@ -46,7 +46,7 @@ void main() {
 
   test('이관 중 실패하면 원본을 보존하고 재시작 후 같은 ID로 재개한다', () async {
     uid = 'account-a';
-    final store = stores[uid!] = FakeFirestoreTodoStore()..failImportNumber = 2;
+    final store = stores[uid!] = FakeRemoteTodoStore()..failImportNumber = 2;
     await expectLater(session().forAccount(uid), throwsStateError);
     expect(await local.getAll(), hasLength(2));
     expect(journal.record!.isCompleted, isFalse);
@@ -68,7 +68,7 @@ void main() {
 
   test('서버의 더 최신 수정은 이관으로 덮어쓰지 않는다', () async {
     uid = 'account-a';
-    final store = stores[uid!] = FakeFirestoreTodoStore();
+    final store = stores[uid!] = FakeRemoteTodoStore();
     await store.importTodo(
       migrationTodo('one', version: 10, title: '최신 서버 내용'),
     );
@@ -78,7 +78,7 @@ void main() {
 
   test('서버 삭제 기록은 이관을 재시도해도 되살아나지 않는다', () async {
     uid = 'account-a';
-    final store = stores[uid!] = FakeFirestoreTodoStore();
+    final store = stores[uid!] = FakeRemoteTodoStore();
     await FirestoreTodoRepository(store).delete('one');
     final repository = await session().forAccount(uid);
     expect((await repository.getAll()).map((todo) => todo.id), ['two']);
@@ -86,7 +86,7 @@ void main() {
 
   test('미완료 이관은 다른 계정으로 넘기지 않는다', () async {
     uid = 'account-a';
-    stores[uid!] = FakeFirestoreTodoStore()..isOnline = false;
+    stores[uid!] = FakeRemoteTodoStore()..isOnline = false;
     await expectLater(session().forAccount(uid), throwsStateError);
     uid = 'account-b';
     await expectLater(session().forAccount(uid), throwsStateError);
@@ -97,7 +97,7 @@ void main() {
   test('이관 도중 계정이 바뀌면 완료 처리와 원본 삭제를 중단한다', () async {
     uid = 'account-a';
     final gate = Completer<void>();
-    stores[uid!] = FakeFirestoreTodoStore()..importGate = gate;
+    stores[uid!] = FakeRemoteTodoStore()..importGate = gate;
     final pending = session().forAccount(uid);
     final assertion = expectLater(pending, throwsStateError);
     await Future<void>.delayed(Duration.zero);

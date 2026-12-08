@@ -1,6 +1,6 @@
 import 'package:do_it/core/theme/app_theme.dart';
+import 'package:do_it/models/todo_candidate.dart';
 import 'package:do_it/screens/photo_import/candidate_review_screen.dart';
-import 'package:do_it/screens/photo_import/todo_candidate.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:do_it/core/theme/app_theme.dart';
+import 'package:do_it/models/team_view_data.dart';
 import 'package:do_it/screens/team/team_screen.dart';
-import 'package:do_it/screens/team/team_view_data.dart';
 import 'package:do_it/widgets/error_retry_card.dart';
 import 'package:do_it/widgets/todo_card.dart';
 import 'package:flutter/material.dart';

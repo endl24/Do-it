@@ -1,25 +1,25 @@
 import 'dart:async';
 
+import 'package:do_it/controllers/todo_controller.dart';
 import 'package:do_it/core/theme/app_theme.dart';
 import 'package:do_it/models/todo.dart';
-import 'package:do_it/screens/home/todo_controller.dart';
 import 'package:do_it/screens/todo_list/todo_list_screen.dart';
-import 'package:do_it/services/firestore_todo_repository.dart';
-import 'package:do_it/services/firestore_todo_store.dart';
-import 'package:do_it/services/permission_service.dart';
+import 'package:do_it/services/permission/permission_service.dart';
+import 'package:do_it/services/todo/firestore_todo_repository.dart';
+import 'package:do_it/services/todo/remote_todo_store.dart';
 import 'package:do_it/widgets/skeleton_list.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../services/fake_firestore_todo_store.dart';
+import '../services/todo/fake_remote_todo_store.dart';
 import 'fake_photo_import.dart';
 
 void main() {
-  late FakeFirestoreTodoStore store;
+  late FakeRemoteTodoStore store;
   late FirestoreTodoRepository repository;
 
   setUp(() {
-    store = FakeFirestoreTodoStore();
+    store = FakeRemoteTodoStore();
     repository = FirestoreTodoRepository(store);
   });
   tearDown(() => store.changes.close());
@@ -300,7 +300,7 @@ void main() {
 }
 
 // 초기 조회는 즉시 끝내고 수동 서버 새로고침 응답만 지연시킨다.
-class _DelayedRefreshStore extends FakeFirestoreTodoStore {
+class _DelayedRefreshStore extends FakeRemoteTodoStore {
   final gate = Completer<List<RemoteTodoDocument>>();
 
   @override
@@ -311,7 +311,7 @@ class _DelayedRefreshStore extends FakeFirestoreTodoStore {
 }
 
 // 쓰기 응답을 늦춰 서버 구독 결과와 오류 되돌리기가 겹치는 상황을 검사한다.
-class _FailingWriteStore extends FakeFirestoreTodoStore {
+class _FailingWriteStore extends FakeRemoteTodoStore {
   final gate = Completer<void>();
 
   @override
@@ -319,7 +319,7 @@ class _FailingWriteStore extends FakeFirestoreTodoStore {
 }
 
 // 오래 걸리는 서버 응답을 제어해 조회·구독 사이의 순서 경쟁을 검사한다.
-class _DelayedStore extends FakeFirestoreTodoStore {
+class _DelayedStore extends FakeRemoteTodoStore {
   final gate = Completer<List<RemoteTodoDocument>>();
 
   @override

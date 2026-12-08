@@ -58,7 +58,7 @@
 - **지금의 한계:** 전체·미완료·완료 필터와 화면 정렬은 불러온 목록을 앱 코드에서 처리합니다. 따라서 현재 기능만 보면 SQL 조회의 이점은 아직 크지 않습니다.
 - **감수하는 점:** 표 구조를 바꾸면 데이터베이스 버전을 올리고 기존 데이터를 옮기는 코드를 작성해야 합니다. 아직은 첫 버전이라 이 코드가 없습니다.
 - **교체 가능성:** `TodoController`는 `TodoRepository` 인터페이스만 사용합니다. 저장 방식을 바꾸면 저장소 구현과 그것을 만드는 `todo_list_screen.dart`의 한 줄만 고치면 됩니다.
-- **확인 방법:** `app/test/services/sqlite_todo_repository_test.dart`가 연결을 닫았다 다시 연 뒤에도 값이 남는지 검사합니다(`flutter test`). iPhone 시뮬레이터에서도 앱을 완전히 종료했다가 다시 실행해 확인했습니다.
+- **확인 방법:** `app/test/services/todo/sqlite_todo_repository_test.dart`가 연결을 닫았다 다시 연 뒤에도 값이 남는지 검사합니다(`flutter test`). iPhone 시뮬레이터에서도 앱을 완전히 종료했다가 다시 실행해 확인했습니다.
 
 ### 원칙
 - 외부 서비스는 무료 요금제 안에서만 사용합니다.
@@ -135,7 +135,7 @@
 | 지원 기기 | 64비트(arm64·x64) 기기 | iOS 16 이상 |
 | 네트워크 | 쓰지 않음 (비행기 모드에서 동작) | 쓰지 않음 (비행기 모드에서 동작) |
 
-- **호출 구조:** Dart에서는 플랫폼 채널 `doit/text_recognition` 하나로 부르고(`app/lib/services/text_recognizer.dart`), 네이티브 코드가 OS마다 다른 엔진을 씁니다(`TextRecognitionHandler.kt`, `AppDelegate.swift`의 `TextRecognitionPlugin`).
+- **호출 구조:** Dart에서는 플랫폼 채널 `doit/text_recognition` 하나로 부르고(`app/lib/services/photo/text_recognizer.dart`), 네이티브 코드가 OS마다 다른 엔진을 씁니다(`TextRecognitionHandler.kt`, `AppDelegate.swift`의 `TextRecognitionPlugin`).
 - **촬영 해상도:** [촬영]은 2160p(`ResolutionPreset.ultraHigh`)로 찍습니다. 720p로 찍으면 메모 한 장의 글자가 너무 작게 잡혀, Android 실기기(POCO X6 Pro 5G)에서 손글씨를 0–3줄밖에 읽지 못했습니다. 기기 최대 해상도는 수천만 화소가 되어 메모리를 많이 쓰므로 쓰지 않습니다.
 - **줄 단위 결과:** 인식한 글자를 위에서 아래 순서의 줄 목록으로 돌려줍니다. ML Kit는 단어 사이가 넓으면 한 줄을 여러 조각으로 나누므로, 세로 위치가 겹치는 조각은 왼쪽부터 이어 붙여 한 줄로 합칩니다. 줄 하나가 07 화면의 할 일 후보 하나가 됩니다.
 - **읽은 글자가 없을 때:** 빈 목록이 오거나 인식 중 오류가 나면 08 인식 실패 화면으로 보내 [다시 촬영]이나 [직접 입력으로 등록]을 고르게 합니다.
@@ -157,12 +157,12 @@
 
 ### 원본 사진을 저장하지 않는 방법
 - 인식은 기기 안에서만 하고 사진을 서버나 클라우드 AI로 보내지 않습니다.
-- 촬영본과 앨범 사본은 받자마자 앱 임시 폴더 `memo_capture/` 한 곳으로 옮깁니다(`app/lib/services/device_memo_scanner.dart`의 `moveToCaptureDirectory`).
+- 촬영본과 앨범 사본은 받자마자 앱 임시 폴더 `memo_capture/` 한 곳으로 옮깁니다(`app/lib/services/photo/device_memo_scanner.dart`의 `moveToCaptureDirectory`).
 - 07·08 화면이 닫히면 그 사진을 지웁니다(`candidate_review_screen.dart`, `recognition_failure_screen.dart`의 `dispose`). 06에서 인식 도중 나가도 지웁니다(`memo_capture_screen.dart`).
 - 앱이 도중에 종료돼 남은 파일은 다음에 06을 열 때 `clearLeftovers`가 폴더째 지웁니다.
 - 앨범 사진은 크기 옵션 없이 받습니다. Android의 `image_picker`는 크기를 줄여 받으면 원본 사본을 캐시에 따로 남기기 때문입니다.
 - 할 일에는 글자만 저장하고 사진 경로나 이미지는 저장하지 않습니다.
-- **확인:** 등록하거나 버린 뒤 앱 폴더 전체를 찾아 이미지 파일이 0개인 것을 확인했습니다(Android `run-as`, iOS 시뮬레이터 앱 컨테이너). 자동 테스트 `app/test/services/device_memo_scanner_test.dart`도 임시 폴더로 옮긴 뒤 원래 위치에 남지 않는지, 남은 파일을 지우는지 검사합니다.
+- **확인:** 등록하거나 버린 뒤 앱 폴더 전체를 찾아 이미지 파일이 0개인 것을 확인했습니다(Android `run-as`, iOS 시뮬레이터 앱 컨테이너). 자동 테스트 `app/test/services/photo/device_memo_scanner_test.dart`도 임시 폴더로 옮긴 뒤 원래 위치에 남지 않는지, 남은 파일을 지우는지 검사합니다.
 
 ### 처리 시간
 인식 엔진을 부른 시간(사진 파일 읽기 포함)을 앱이 `[OCR] 인식 Nms, 줄 N개` 로그로 남깁니다. 입력마다 5번 쟀습니다. 에뮬레이터·시뮬레이터 행은 06 [앨범] 경로(2026-11-12), 실기기 행은 [촬영] 경로(2026-11-24)입니다.
@@ -278,7 +278,7 @@ MP별 평가 기준을 `###` 소제목으로 적었습니다. 소제목은 ANT �
 - 스크린샷: 01_empty.png
 
 ### 상태 반영 구조
-- 조작: 목록 화면을 벗어나지 않은 채 할 일을 추가하고 체크박스를 누른다. 코드는 `app/lib/screens/home/todo_controller.dart`와 `app/lib/screens/todo_list/todo_list_screen.dart`를 본다
+- 조작: 목록 화면을 벗어나지 않은 채 할 일을 추가하고 체크박스를 누른다. 코드는 `app/lib/controllers/todo_controller.dart`와 `app/lib/screens/todo_list/todo_list_screen.dart`를 본다
 - 기대 결과: 화면을 다시 열지 않아도 새 할 일, 취소선, 남은 개수가 바로 바뀐다. `TodoController`(`ChangeNotifier`)가 목록을 바꿀 때마다 `notifyListeners()`를 부르고, 목록 화면이 `AnimatedBuilder`로 이를 받아 다시 그린다
 - 스크린샷: 03_list.png, 04_completed.png
 
@@ -335,7 +335,7 @@ MP별 평가 기준을 `###` 소제목으로 적었습니다. 소제목은 ANT �
 - 조작: README의 '실행 절차'와 '확인 방법' 제목을 찾는다
 - 기대 결과: 두 절이 있고, 확인 방법에 기준마다 조작·기대 결과·스크린샷이 있다
 
-시험 데이터: 앱에서 직접 입력한 가상 할 일. 재시작 유지는 `app/test/services/sqlite_todo_repository_test.dart`로도 확인한다(`flutter test`)
+시험 데이터: 앱에서 직접 입력한 가상 할 일. 재시작 유지는 `app/test/services/todo/sqlite_todo_repository_test.dart`로도 확인한다(`flutter test`)
 
 네트워크: 불필요 (서버 없이 실행)
 <!-- /submission:mp2 -->
@@ -357,7 +357,7 @@ MP별 평가 기준을 `###` 소제목으로 적었습니다. 소제목은 ANT �
 
 ### 키 분리
 - 조작: ZIP 최상위의 `.env.example`을 열고, `app/lib`에서 키 문자열(`AIza`)을 찾는다
-- 기대 결과: `.env.example`에는 키 이름만 있고 값은 비어 있다. 코드는 실행할 때 넘긴 값을 `String.fromEnvironment`로 읽고(`app/lib/services/firebase_bootstrap.dart`), 키 문자열은 없다. `.env`, `google-services.json`, `GoogleService-Info.plist`는 ZIP에 없다
+- 기대 결과: `.env.example`에는 키 이름만 있고 값은 비어 있다. 코드는 실행할 때 넘긴 값을 `String.fromEnvironment`로 읽고(`app/lib/services/firebase_initializer.dart`), 키 문자열은 없다. `.env`, `google-services.json`, `GoogleService-Info.plist`는 ZIP에 없다
 
 ### 프롬프트 기록
 - 조작: ZIP 최상위의 `prompts_log.md`에서 'MP3 준비', 'MP3 — 서버 동기화' 절을 읽는다
@@ -389,7 +389,7 @@ MP별 평가 기준을 `###` 소제목으로 적었습니다. 소제목은 ANT �
 - 스크린샷: 05_review_airplane.png, 06_added_airplane.png, 07_review_handwriting_android.png
 
 ### 원본 사진 비저장
-- 조작: README의 '원본 사진을 저장하지 않는 방법' 절이 적은 코드(`app/lib/services/device_memo_scanner.dart`의 `moveToCaptureDirectory`·`clearLeftovers`, 07·08 화면의 `dispose`)를 보고, `app` 폴더에서 `flutter test test/services/device_memo_scanner_test.dart`를 실행한다
+- 조작: README의 '원본 사진을 저장하지 않는 방법' 절이 적은 코드(`app/lib/services/photo/device_memo_scanner.dart`의 `moveToCaptureDirectory`·`clearLeftovers`, 07·08 화면의 `dispose`)를 보고, `app` 폴더에서 `flutter test test/services/photo/device_memo_scanner_test.dart`를 실행한다
 - 기대 결과: 사진은 앱 임시 폴더 `memo_capture/`에만 있다가 07·08 화면이 닫힐 때 지워지고, 도중에 남은 파일은 다음에 06을 열 때 지워진다. 할 일에는 글자만 저장되고 테스트가 통과한다
 
 ### 권한 거부 안내
@@ -492,8 +492,15 @@ app/lib/
 │   ├── constants/      # 상수 (색상 코드, 문자열, 키 값 등)
 │   ├── theme/          # 앱 테마
 │   └── utils/          # 공용 함수 (날짜 포맷 등)
-├── models/             # 데이터 클래스 (예: todo.dart)
-├── services/           # 외부 연동 (SQLite, Firebase 인증·Firestore, 이관, 연결 확인, 카메라·글자 인식·권한)
+├── models/             # 데이터 클래스 (todo.dart, 알림 설정, 사진 후보, 팀 화면 데이터)
+├── controllers/        # 화면 상태 관리 (todo_controller.dart)
+├── services/           # 외부 연동. 기능별 폴더에 인터페이스와 구현체를 함께 둠
+│   ├── todo/           # 할 일 저장소 (SQLite, Firestore)
+│   ├── migration/      # 기기 할 일을 계정으로 이관
+│   ├── account/        # Firebase 인증
+│   ├── photo/          # 카메라 촬영, 글자 인식
+│   ├── permission/     # 카메라·사진 권한
+│   └── ...             # Firebase 초기화, 연결 확인
 ├── widgets/            # 여러 화면에서 같이 쓰는 위젯
 └── screens/            # 화면 단위 폴더
     ├── main/           # 하단 탭 틀 (할 일·일정·팀·설정)

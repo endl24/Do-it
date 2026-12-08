@@ -1,4 +1,4 @@
-import 'package:do_it/services/firebase_bootstrap.dart';
+import 'package:do_it/services/firebase_initializer.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 

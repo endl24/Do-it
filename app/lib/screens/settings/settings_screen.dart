@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_spacing.dart';
-import '../../services/account_service.dart';
-import '../../services/permission_service.dart';
+import '../../models/notification_settings.dart';
+import '../../services/account/account_service.dart';
+import '../../services/permission/permission_service.dart';
 import '../../widgets/confirm_dialog.dart';
 import '../../widgets/error_retry_card.dart';
 import '../../widgets/page_header.dart';
-import '../notification_settings/notification_settings.dart';
 import '../notification_settings/notification_settings_screen.dart';
 import '../photo_import/permission_guide_screen.dart';
 import 'widgets/settings_content.dart';

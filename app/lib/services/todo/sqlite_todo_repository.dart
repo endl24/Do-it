@@ -1,6 +1,6 @@
 import 'package:sqflite/sqflite.dart';
 
-import '../models/todo.dart';
+import '../../models/todo.dart';
 import 'todo_repository.dart';
 
 /// 할 일을 기기의 SQLite 데이터베이스에 영구 저장하는 저장소다.

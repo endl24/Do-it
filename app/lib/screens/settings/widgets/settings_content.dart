@@ -4,11 +4,11 @@ import 'package:flutter/services.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../models/notification_settings.dart';
 import '../../../widgets/danger_button.dart';
 import '../../../widgets/grouped_card.dart';
 import '../../../widgets/initial_avatar.dart';
 import '../../../widgets/section_header.dart';
-import '../../notification_settings/notification_settings.dart';
 
 /// 14 설정 화면의 본문. 프로필·닉네임 카드, 알림·권한·동기화 줄, 계정 연동·로그아웃 줄과 회원 탈퇴 버튼을 보여 준다.
 class SettingsContent extends StatelessWidget {
